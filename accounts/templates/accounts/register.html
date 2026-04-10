@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Register | LocalExplore{% endblock %}
+
+{% block content %}
+<div style="min-height: 100vh; background: linear-gradient(135deg, #00A699, #FF5A5F); display: flex; align-items: center; justify-content: center; padding: 2rem;">
+    <div class="card" style="width: 100%; max-width: 500px; padding: 3rem; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.3);">
+        <h1 style="text-align: center; margin-bottom: 2rem; font-weight: 800; color: var(--dark);">Create Account</h1>
+        
+        {% if messages %}
+            {% for message in messages %}
+                <div style="padding: 1rem; margin-bottom: 1.5rem; border-radius: 10px; background: {% if message.tags == 'error' %}#fee2e2; color: #991b1b{% else %}#dcfce7; color: #166534{% endif %};">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post" style="display: flex; flex-direction: column; gap: 1.2rem;">
+            {% csrf_token %}
+            {% for field in form %}
+                <div style="display: flex; {% if field.name == 'is_guide' %}flex-row; align-items: center; gap: 1rem; padding: 1rem; background: var(--light); border-radius: 10px;{% else %}flex-direction: column; gap: 0.5rem;{% endif %}">
+                    <label for="{{ field.id_for_label }}" style="font-weight: 600; font-size: 0.9rem; color: #555;">{{ field.label }}</label>
+                    <input type="{{ field.field.widget.input_type|default:'text' }}" name="{{ field.html_name }}" id="{{ field.id_for_label }}" 
+                           {% if field.name == 'is_guide' %}style="transform: scale(1.5);"{% else %}style="padding: 0.8rem 1rem; border: 1px solid #ddd; border-radius: 10px; font-family: inherit; font-size: 1rem; outline: none;"{% endif %}>
+                    
+                    {% if field.help_text %}
+                        <p style="color: #666; font-size: 0.75rem; margin: 0;">{{ field.help_text }}</p>
+                    {% endif %}
+                    
+                    {% if field.errors %}
+                        {% for error in field.errors %}
+                            <p style="color: #ef4444; font-size: 0.8rem; margin: 0;">{{ error }}</p>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.1rem; padding: 1rem; margin-top: 1rem;">Create Account</button>
+        </form>
+
+        <p style="text-align: center; margin-top: 2rem; color: #666;">
+            Already have an account? <a href="{% url 'login' %}" style="color: var(--primary); font-weight: 600; text-decoration: none;">Sign In</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

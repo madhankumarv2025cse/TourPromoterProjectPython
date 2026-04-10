@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ destination.name }} | LocalExplore{% endblock %}
+
+{% block content %}
+<div style="max-width: 1000px; margin: 4rem auto; padding: 0 5%;">
+    <div class="card">
+        <div class="card-img" style="height: 400px; background-image: url('{{ destination.image_url|default:'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&q=80' }}');"></div>
+        <div class="card-content" style="padding: 3rem;">
+            <span style="display:inline-block; padding: 0.5rem 1rem; background: var(--light); color: var(--secondary); border-radius: 50px; font-weight: bold; margin-bottom: 1rem;">
+                {{ destination.location }}
+            </span>
+            <h1 style="font-size: 3rem; margin-bottom: 1rem;">{{ destination.name }}</h1>
+            <p style="font-size: 1.2rem; line-height: 1.8; color: #555; margin-bottom: 2rem;">
+                {{ destination.description }}
+            </p>
+            <div style="background: var(--light); padding: 2rem; border-radius: 15px; margin-bottom: 2rem;">
+                <h3 style="margin-bottom: 1rem; color: var(--dark);">Best Time to Visit</h3>
+                <p>{{ destination.best_time_to_visit }}</p>
+            </div>
+            
+            <a href="#" class="btn btn-primary">Book a Guide for {{ destination.name }}</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Book {{ guide.__name__ }} | LocalExplore{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 4rem auto; padding: 0 5%;">
+    <div class="card" style="padding: 3rem;">
+        <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem; color: var(--secondary);">Book Your Guide</h1>
+        <p style="color: #666; margin-bottom: 2rem;">You are booking <strong>{{ guide.user.username }}</strong> for your local adventure.</p>
+
+        <form method="post" style="display: flex; flex-direction: column; gap: 1.5rem;">
+            {% csrf_token %}
+            
+            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <label for="booking_date" style="font-weight: 600;">Select Date</label>
+                <input type="date" name="booking_date" id="booking_date" required
+                       style="padding: 1rem; border: 1px solid #ddd; border-radius: 10px; font-family: inherit; font-size: 1rem;">
+            </div>
+
+            <div style="background: var(--light); padding: 1.5rem; border-radius: 10px;">
+                <p style="margin: 0; color: #555;">Price: <span style="font-weight: 800; color: var(--dark);">${{ guide.price_per_day }}</span> / day</p>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="margin-top: 1rem; font-size: 1.1rem; background: var(--secondary); box-shadow: 0 10px 20px rgba(0, 166, 153, 0.2);">Confirm Booking</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

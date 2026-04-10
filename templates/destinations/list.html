@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}All Destinations | LocalExplore{% endblock %}
+
+{% block content %}
+<div class="hero" style="height: 40vh; background-image: linear-gradient(to right, rgba(0,0,0,0.7), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&q=80');">
+    <div class="hero-content">
+        <h1 style="font-size:3rem">Discover Destinations</h1>
+    </div>
+</div>
+
+<h2 class="section-title">All Spots</h2>
+<div class="grid">
+    {% for dest in destinations %}
+    <div class="card">
+        <a href="{% url 'destination_detail' dest.pk %}">
+            <div class="card-img" style="background-image: url('{{ dest.image_url|default:'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&q=80' }}');"></div>
+            <div class="card-content">
+                <h3 class="card-title">{{ dest.name }}</h3>
+                <p class="card-desc">{{ dest.description|truncatewords:15 }}</p>
+                <span style="font-weight:bold; color:var(--primary);">{{ dest.location }}</span>
+            </div>
+        </a>
+    </div>
+    {% empty %}
+    <div style="grid-column: 1 / -1; text-align: center; font-size: 1.2rem; color: #666; padding: 4rem;">
+        No destinations added yet!
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

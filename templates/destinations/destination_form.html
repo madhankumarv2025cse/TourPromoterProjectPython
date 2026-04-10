@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Promote a Location | LocalExplore{% endblock %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 4rem auto; padding: 0 5%;">
+    <div class="card" style="padding: 3rem;">
+        <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem; color: var(--primary);">Promote a Location</h1>
+        <p style="color: #666; margin-bottom: 2rem;">Know a hidden gem? Add it to the platform and let travelers discover it!</p>
+
+        <form method="post" style="display: flex; flex-direction: column; gap: 1.5rem;">
+            {% csrf_token %}
+            
+            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <label for="{{ form.name.id_for_label }}" style="font-weight: 600;">Destination Name</label>
+                <input type="text" name="{{ form.name.html_name }}" id="{{ form.name.id_for_label }}" required
+                       style="padding: 1rem; border: 1px solid #ddd; border-radius: 10px; font-family: inherit; font-size: 1rem;">
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <label for="{{ form.location.id_for_label }}" style="font-weight: 600;">Region / Exact Location</label>
+                <input type="text" name="{{ form.location.html_name }}" id="{{ form.location.id_for_label }}" required
+                       style="padding: 1rem; border: 1px solid #ddd; border-radius: 10px; font-family: inherit; font-size: 1rem;">
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <label for="{{ form.best_time_to_visit.id_for_label }}" style="font-weight: 600;">Best Time to Visit</label>
+                <input type="text" name="{{ form.best_time_to_visit.html_name }}" id="{{ form.best_time_to_visit.id_for_label }}" required
+                       placeholder="e.g. Spring, Early Mornings"
+                       style="padding: 1rem; border: 1px solid #ddd; border-radius: 10px; font-family: inherit; font-size: 1rem;">
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <label for="{{ form.description.id_for_label }}" style="font-weight: 600;">Description</label>
+                <textarea name="{{ form.description.html_name }}" id="{{ form.description.id_for_label }}" rows="5" required
+                          style="padding: 1rem; border: 1px solid #ddd; border-radius: 10px; font-family: inherit; font-size: 1rem; resize: vertical;"></textarea>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <label for="{{ form.image_url.id_for_label }}" style="font-weight: 600;">Image URL</label>
+                <input type="url" name="{{ form.image_url.html_name }}" id="{{ form.image_url.id_for_label }}"
+                       placeholder="https://example.com/image.jpg"
+                       style="padding: 1rem; border: 1px solid #ddd; border-radius: 10px; font-family: inherit; font-size: 1rem;">
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="margin-top: 1rem; font-size: 1.1rem;">📝 Submit Destination</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

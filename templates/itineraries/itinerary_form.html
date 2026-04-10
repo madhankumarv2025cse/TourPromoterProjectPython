@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Itinerary | LocalExplore{% endblock %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 4rem auto; padding: 0 5%;">
+    <div class="card" style="padding: 3rem;">
+        <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem; color: var(--primary);">Plan Your Journey</h1>
+        <p style="color: #666; margin-bottom: 2rem;">Design your dream trip and share it with the world.</p>
+
+        <form method="post" style="display: flex; flex-direction: column; gap: 1.5rem;">
+            {% csrf_token %}
+            
+            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <label for="title" style="font-weight: 600;">Itinerary Title</label>
+                <input type="text" name="title" id="title" required placeholder="e.g. Summer in the Secret Valley"
+                       style="padding: 1rem; border: 1px solid #ddd; border-radius: 10px; font-family: inherit; font-size: 1rem;">
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <label for="duration_days" style="font-weight: 600;">Duration (Days)</label>
+                <input type="number" name="duration_days" id="duration_days" min="1" required value="1"
+                       style="padding: 1rem; border: 1px solid #ddd; border-radius: 10px; font-family: inherit; font-size: 1rem;">
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <label for="description" style="font-weight: 600;">General Description</label>
+                <textarea name="description" id="description" rows="5" required placeholder="Describe the vibe and key goals of this trip..."
+                          style="padding: 1rem; border: 1px solid #ddd; border-radius: 10px; font-family: inherit; font-size: 1rem; resize: vertical;"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="margin-top: 1rem; font-size: 1.1rem;">✨ Save Itinerary</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

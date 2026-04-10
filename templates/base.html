@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Local Tourism Explorer{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <header>
+        <a href="{% url 'home' %}" class="logo">LocalExplore.</a>
+        <nav>
+            <ul style="display: flex; align-items: center;">
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'destination_list' %}">Destinations</a></li>
+                <li><a href="{% url 'itinerary_list' %}">Itineraries</a></li>
+                <li><a href="{% url 'guide_list' %}">Guides</a></li>
+                
+                {% if user.is_authenticated %}
+                    <li style="margin-left: 1rem;"><span style="font-weight: 300; font-size: 0.9rem; color: #888;">Hello, </span><span style="font-weight: 600; color: var(--secondary);">{{ user.username }}</span></li>
+                    
+                    {% if user.profile.is_guide %}
+                        <li><a href="{% url 'destination_add' %}" class="btn btn-primary" style="padding: 0.5rem 1.5rem; color: white;">+ Promote Location</a></li>
+                    {% endif %}
+                    
+                    <li><a href="{% url 'logout' %}" style="color: #888; font-size: 0.9rem;">Logout</a></li>
+                {% else %}
+                    <li><a href="{% url 'login' %}">Login</a></li>
+                    <li><a href="{% url 'register' %}" class="btn btn-primary" style="padding: 0.5rem 1.5rem; color: white;">Sign Up</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2026 LocalExplore. Discover the unseen world.</p>
+    </footer>
+
+</body>
+</html>
